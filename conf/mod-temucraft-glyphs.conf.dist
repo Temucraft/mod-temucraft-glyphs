@@ -1,0 +1,103 @@
+[worldserver]
+
+########################################
+# mod-temucraft-glyphs
+########################################
+#
+#    Temucraft.Glyphs.Enable
+#        Description: Glyphs of look: new looks for pets, summons and shapeshift forms, learned per account.
+#        Default:     1
+
+Temucraft.Glyphs.Enable = 1
+
+#
+#    Temucraft.Glyphs.Pets
+#    Temucraft.Glyphs.Forms
+#        Description: Looks for pets and summons (Warlock demons, Death Knight ghoul and gargoyle, Mage water
+#                     elemental, Shaman wolves and elementals, Priest shadowfiend, Druid treants, hunter pet families),
+#                     and looks for shapeshift forms (Druid forms, Ghost Wolf, Metamorphosis).
+#        Default:     1, 1
+
+Temucraft.Glyphs.Pets = 1
+Temucraft.Glyphs.Forms = 1
+
+#
+#    Temucraft.Glyphs.AnimCheck
+#        Description: Hide a look whose model lacks an animation the normal model of that pet or form has
+#                     (the Anim and AnimNeed columns, from the Model Animation Checker).
+#        Default:     1
+
+Temucraft.Glyphs.AnimCheck = 1
+
+#
+#    Temucraft.Glyphs.UnlockAll
+#        Description: Every look is open to every account without its glyph (for testing).
+#        Default:     0
+
+Temucraft.Glyphs.UnlockAll = 0
+
+#
+#    Temucraft.Glyphs.AutoApply
+#        Description: Put a newly learned look on at once when nothing is chosen yet for that pet or form.
+#        Default:     1
+
+Temucraft.Glyphs.AutoApply = 1
+
+#
+#    Temucraft.Glyphs.AnnounceUnlock
+#        Description: Tell the player when the account learns a new look.
+#        Default:     1
+
+Temucraft.Glyphs.AnnounceUnlock = 1
+
+#
+#    Temucraft.Glyphs.EntryAliases
+#        Description: Creatures that share the looks of another creature, "entry:uses,entry:uses".
+#                     37994 is the water elemental of the Glyph of Eternal Water, which uses the looks of 510.
+#        Default:     "37994:510"
+
+Temucraft.Glyphs.EntryAliases = "37994:510"
+
+#
+#    Temucraft.Glyphs.FormAliases
+#        Description: Shapeshift forms that share the looks of another form, "form:uses,form:uses".
+#                     8 Dire Bear uses 5 Bear, 27 Swift Flight uses 29 Flight.
+#        Default:     "8:5,27:29"
+
+Temucraft.Glyphs.FormAliases = "8:5,27:29"
+
+#
+#    Temucraft.Glyphs.VendorText
+#        Description: npc_text shown by the glyph vendor (Lysandra Inkwell, creature 608840).
+#        Default:     608840
+
+Temucraft.Glyphs.VendorText = 608840
+
+#
+#    Temucraft.Glyphs.Inscription.Enable
+#    Temucraft.Glyphs.Inscription.SkillUp
+#        Description: Scribes can write the glyphs listed in mod_temucraft_glyph_recipe at the glyph vendor, and
+#                     gain Inscription skill from it (until the recipe's SkillGrey).
+#        Default:     1, 1
+
+Temucraft.Glyphs.Inscription.Enable = 1
+Temucraft.Glyphs.Inscription.SkillUp = 1
+
+#
+#    Temucraft.Glyphs.Shop.Vendor
+#    Temucraft.Glyphs.Shop.ExtendedCost
+#        Description: The glyphs with the shop source (Source 2) are added at startup to this vendor, for this
+#                     ItemExtendedCost. Defaults: the Glyphs list of the Temucraft Curator (mod-temucraft-shop)
+#                     and its glyph price. 0 = not sold in the shop.
+#        Default:     608004, 3202
+
+Temucraft.Glyphs.Shop.Vendor = 608004
+Temucraft.Glyphs.Shop.ExtendedCost = 3202
+
+#
+#    Temucraft.Glyphs.Shop.BeatFormGlyphs
+#        Description: A form look chosen here replaces the model of a shop form glyph
+#                     (mod_temucraft_shop_form_glyph). 0 = the shop form glyph wins.
+#        Default:     1
+
+Temucraft.Glyphs.Shop.BeatFormGlyphs = 1
