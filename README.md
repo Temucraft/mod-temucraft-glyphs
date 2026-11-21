@@ -33,7 +33,7 @@ owlbeast models, for example, have no fall animation, so they are not used.
   Ghost Saber) are added at startup to the Glyphs list of the Temucraft Curator
   ([mod-temucraft-shop](https://github.com/Temucraft/mod-temucraft-shop)) for 75 tokens
   (`Temucraft.Glyphs.Shop.Vendor`, `Temucraft.Glyphs.Shop.ExtendedCost`). Added from the module, so the shop's own SQL
-  can be run again without losing them. After `.reload npc_vendor`, run `.glyph reload` to add them again.
+  can be run again without losing them. After `.reload npc_vendor`, run `.temucraft glyph reload` to add them again.
 - **Drops**: 18 glyphs drop (1.5%) from creatures that wear that look, for example Sian-Rotam (White Lion), Ironhide
   Devilsaur (Black Devilsaur), Shadowmaw Panther (Shadow Panther), Wrathguard, Abyssal Flamebringer, Sea Elemental,
   Gargoyle Ambusher.
@@ -49,23 +49,23 @@ on at once when nothing is chosen yet for that pet or form.
 
 ## Choosing looks
 
-- `.glyph` opens the look menu (or the addon window): one line per pet or form you have looks for, then Default or
+- `.temucraft glyph` opens the look menu (or the addon window): one line per pet or form you have looks for, then Default or
   one of your looks. The vendor's "Change how my companions and forms look." opens the same menu.
-- `.glyph list` lists every look for your class and race with its id: in use, known or not known.
-- `.glyph apply <id>` uses a look, `.glyph reset <id>` puts that pet or form back to default, `.glyph reset` all of them.
-- **Addon** (optional): `client/AddOns/TemucraftGlyphs` adds a small window (`/glyphs`, or `.glyph` when the addon is
+- `.temucraft glyph list` lists every look for your class and race with its id: in use, known or not known.
+- `.temucraft glyph apply <id>` uses a look, `.temucraft glyph reset <id>` puts that pet or form back to default, `.temucraft glyph reset` all of them.
+- **Addon** (optional): `client/AddOns/TemucraftGlyphs` adds a small window (`/glyphs`, or `.temucraft glyph` when the addon is
   on) with arrows to step through the looks of each pet and form.
 
 How it works: when a pet or summon appears, its look is put on (by creature entry first, then by hunter pet family).
 When a form starts, the form's model is replaced. When the game puts the normal model back (a transform ends, a pet is
-called again), the look comes back. Hunter pets keep their own model in the database, so `.glyph reset` always brings
+called again), the look comes back. Hunter pets keep their own model in the database, so `.temucraft glyph reset` always brings
 the real model back. A costume (mod-temucraft-costumes) still wins over a form look. A look chosen here wins over a
 shop form glyph (`Temucraft.Glyphs.Shop.BeatFormGlyphs`).
 
 ## GM commands (RBAC)
 
-- `.glyph unlock <id>` teaches a look to the selected player's account, `.glyph unlock 0` every look (101701).
-- `.glyph reload` reloads the looks and recipes and adds the shop glyphs again (101702).
+- `.temucraft glyph unlock <id>` teaches a look to the selected player's account, `.temucraft glyph unlock 0` every look (101701).
+- `.temucraft glyph reload` reloads the looks and recipes and adds the shop glyphs again (101702).
 - `Temucraft.Glyphs.UnlockAll = 1` opens every look to everyone, for testing.
 
 ## Ids

@@ -2,7 +2,7 @@
 DELETE FROM `module_string` WHERE `module` = 'mod-temucraft-glyphs';
 INSERT INTO `module_string` (`module`, `id`, `string`) VALUES
 ('mod-temucraft-glyphs', 1, 'Glyphs of look are turned off.'),
-('mod-temucraft-glyphs', 2, '|cff66ccffNew look:|r {} (.glyph to choose it).'),
+('mod-temucraft-glyphs', 2, '|cff66ccffNew look:|r {} (.temucraft glyph to choose it).'),
 ('mod-temucraft-glyphs', 3, 'Your account already knows {}.'),
 ('mod-temucraft-glyphs', 4, '{} is for another class or race; your other characters can use it.'),
 ('mod-temucraft-glyphs', 5, '{}: {}'),

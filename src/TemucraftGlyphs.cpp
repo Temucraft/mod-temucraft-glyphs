@@ -16,7 +16,7 @@
 //   `mod_temucraft_glyph_unlock`). Sources: the glyph vendor (Lysandra Inkwell, beside the innkeeper of each capital;
 //   each class sees its own glyphs), the Temucraft shop, drops, class quests at the vendor, and Inscription (written
 //   at the vendor by a scribe with the skill and the reagents in `mod_temucraft_glyph_recipe`).
-// - Each character picks one look per pet or form (`mod_temucraft_glyph_choice`): .glyph, the vendor's gossip, or the
+// - Each character picks one look per pet or form (`mod_temucraft_glyph_choice`): .temucraft glyph, the vendor's gossip, or the
 //   TemucraftGlyphs addon (addon prefix TGL). The look is put on when the pet or summon appears and when the form
 //   changes, and is kept when something restores the normal model.
 // - A costume (mod-temucraft-costumes) still wins over a form look; a look chosen here wins over a shop form glyph.
@@ -493,7 +493,7 @@ namespace
         CharacterDatabase.Execute("INSERT IGNORE INTO `mod_temucraft_glyph_unlock` (`account`, `look`) VALUES ({}, {})", Account(p), l.id);
         ChatHandler handler(p->GetSession());
         if (announce && cfg.announce)
-            handler.PSendSysMessage(Say(p, T_NEW, "|cff66ccffNew look:|r {} (.glyph to choose it)."), l.name);
+            handler.PSendSysMessage(Say(p, T_NEW, "|cff66ccffNew look:|r {} (.temucraft glyph to choose it)."), l.name);
         if (!Fits(p, l))
         {
             if (announce)
@@ -934,15 +934,15 @@ public:
     {
         static ChatCommandTable sub =
         {
-            { "",       HandleOpen,   SEC_PLAYER, Console::No },
-            { "menu",   HandleMenu,   SEC_PLAYER, Console::No },
-            { "list",   HandleList,   SEC_PLAYER, Console::No },
-            { "apply",  HandleApply,  SEC_PLAYER, Console::No },
-            { "reset",  HandleReset,  SEC_PLAYER, Console::No },
+            { "",       HandleOpen,   101750, Console::No },
+            { "menu",   HandleMenu,   101751, Console::No },
+            { "list",   HandleList,   101752, Console::No },
+            { "apply",  HandleApply,  101753, Console::No },
+            { "reset",  HandleReset,  101754, Console::No },
             { "unlock", HandleUnlock, 101701,     Console::No },    // RBAC permission (data/sql/db-auth)
             { "reload", HandleReload, 101702,     Console::Yes },
         };
-        static ChatCommandTable root = { { "glyph", sub } };
+        static ChatCommandTable root = { { "temucraft glyph", sub } };
         return root;
     }
 
@@ -996,7 +996,7 @@ public:
         return true;
     }
 
-    // .glyph reset: every slot back to default; .glyph reset <look>: the slot of that look
+    // .temucraft glyph reset: every slot back to default; .temucraft glyph reset <look>: the slot of that look
     static bool HandleReset(ChatHandler* handler, Optional<uint32> lookId)
     {
         Player* p = Me(handler);
@@ -1017,7 +1017,7 @@ public:
         return true;
     }
 
-    // .glyph unlock <look>: teach a look to the selected player's account (0 = every look)
+    // .temucraft glyph unlock <look>: teach a look to the selected player's account (0 = every look)
     static bool HandleUnlock(ChatHandler* handler, uint32 lookId)
     {
         Player* target = handler->getSelectedPlayerOrSelf();

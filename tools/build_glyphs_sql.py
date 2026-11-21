@@ -217,7 +217,7 @@ def main():
         else:
             what = 'your ' + FORM_NAME[target]
         quality = 3 if src & (SHOP | DROP) and not src & VENDOR_SRC else 1
-        desc = f'Teaches your account a new look for {what} ({CLASS_TITLE.get(cls, "")}). Choose it with .glyph.'
+        desc = f'Teaches your account a new look for {what} ({CLASS_TITLE.get(cls, "")}). Choose it with .temucraft glyph.'
         price = '@PRICE' if src & VENDOR_SRC else '0'   # shop glyphs cost tokens only
         rows.append(f'(@ITEM+{lid}, 16, {cid}, -1, {q("Glyph of the " + name)}, {GLYPH_DISPLAY[cid]}, {quality}, 0, 1, {price}, 0, 0, -1, -1, 20, 0, 0, 20, @SPELL, 0, -1, -1, -1, 2, {q(desc)}, -1, \'item_temucraft_glyph\', 0)')
     w(',\n'.join(rows) + ';')
@@ -296,7 +296,7 @@ def main():
                 'parchment and a little moonglow ink, and I will write you a glyph of look. Choose well; the glyph will '
                 'teach every character of your account.')
         log = 'Bring 5 Light Parchment and 1 Moonglow Ink to Lysandra Inkwell.'
-        reward = 'There. Read it once and the look is yours. Speak to me, or use .glyph, to choose it.'
+        reward = 'There. Read it once and the look is yours. Speak to me, or use .temucraft glyph, to choose it.'
         cols = ['ID', 'QuestType', 'QuestLevel', 'MinLevel', 'QuestInfoID', 'RewardXPDifficulty', 'RewardMoney', 'Flags',
                 'RewardChoiceItemID1', 'RewardChoiceItemQuantity1', 'RewardChoiceItemID2', 'RewardChoiceItemQuantity2',
                 'RewardChoiceItemID3', 'RewardChoiceItemQuantity3', 'RewardChoiceItemID4', 'RewardChoiceItemQuantity4',

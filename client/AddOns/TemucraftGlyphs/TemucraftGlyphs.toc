@@ -1,5 +1,5 @@
 ## Interface: 30300
 ## Title: Temucraft Glyphs
-## Notes: Choose your glyphs of look (mod-temucraft-glyphs). /glyphs or .glyph opens the window.
+## Notes: Choose your glyphs of look (mod-temucraft-glyphs). /glyphs or .temucraft glyph opens the window.
 ## Version: 1.0
 TemucraftGlyphs.lua
