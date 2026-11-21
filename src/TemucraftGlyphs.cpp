@@ -13,7 +13,7 @@
 //   the Model Animation Checker (Anim, AnimNeed); a look whose model lacks an animation the normal model has is
 //   hidden (Temucraft.Glyphs.AnimCheck).
 // - Each look has a glyph item. Using it teaches the look to the whole account (characters table
-//   `mod_temucraft_glyph_unlock`). Sources: the glyph vendor (Lysandra Inkwell, beside the innkeeper of each capital;
+//   `mod_temucraft_account_collection` kind 9). Sources: the glyph vendor (Lysandra Inkwell, beside the innkeeper of each capital;
 //   each class sees its own glyphs), the Temucraft shop, drops, class quests at the vendor, and Inscription (written
 //   at the vendor by a scribe with the skill and the reagents in `mod_temucraft_glyph_recipe`).
 // - Each character picks one look per pet or form (`mod_temucraft_glyph_choice`): .temucraft glyph, the vendor's gossip, or the
@@ -490,7 +490,7 @@ namespace
             if (!unlocked[Account(p)].insert(l.id).second)
                 return false;
         }
-        CharacterDatabase.Execute("INSERT IGNORE INTO `mod_temucraft_glyph_unlock` (`account`, `look`) VALUES ({}, {})", Account(p), l.id);
+        CharacterDatabase.Execute("INSERT IGNORE INTO `mod_temucraft_account_collection` (`account`, `kind`, `id`) VALUES ({}, 9, {})", Account(p), l.id);
         ChatHandler handler(p->GetSession());
         if (announce && cfg.announce)
             handler.PSendSysMessage(Say(p, T_NEW, "|cff66ccffNew look:|r {} (.temucraft glyph to choose it)."), l.name);
@@ -706,7 +706,7 @@ namespace
         }
         std::unordered_set<uint32> mine;
         if (needAccount)
-            if (QueryResult r = CharacterDatabase.Query("SELECT `look` FROM `mod_temucraft_glyph_unlock` WHERE `account` = {}", account))
+            if (QueryResult r = CharacterDatabase.Query("SELECT `id` FROM `mod_temucraft_account_collection` WHERE `account` = {} AND `kind` = 9", account))
                 do mine.insert(r->Fetch()[0].Get<uint32>()); while (r->NextRow());
         std::unordered_map<SlotKey, uint32> chosen;
         if (QueryResult r = CharacterDatabase.Query("SELECT `kind`, `target`, `look` FROM `mod_temucraft_glyph_choice` WHERE `guid` = {}", Guid(p)))

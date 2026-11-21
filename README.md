@@ -82,7 +82,7 @@ shop form glyph (`Temucraft.Glyphs.Shop.BeatFormGlyphs`).
 ## Tables
 
 - World: `mod_temucraft_glyph_look` (the looks), `mod_temucraft_glyph_recipe` (Inscription).
-- Characters: `mod_temucraft_glyph_unlock` (looks per account), `mod_temucraft_glyph_choice` (look per character and
+- Characters: `mod_temucraft_account_collection` kind 9 (looks per account), `mod_temucraft_glyph_choice` (look per character and
   pet or form).
 
 `Kind` is 1 for a summon by creature entry, 2 for a hunter pet family, 3 for a shapeshift form. `Source` is a mask:
