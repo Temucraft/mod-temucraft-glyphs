@@ -293,3 +293,8 @@ INSERT INTO `quest_offer_reward` (`ID`, `RewardText`) VALUES (@QUEST+6, 'There. 
 INSERT INTO `quest_request_items` (`ID`, `CompletionText`) VALUES (@QUEST+6, 'Do you have the parchment and the ink?');
 INSERT INTO `creature_queststarter` (`id`, `quest`) VALUES (@VENDOR, @QUEST+6);
 INSERT INTO `creature_questender` (`id`, `quest`) VALUES (@VENDOR, @QUEST+6);
+
+-- Quest log header: each class quest under its class header (QuestSort.dbc) instead of 0 ("Missing header!")
+UPDATE `quest_template` SET `QuestSortID` = CASE `ID` WHEN @QUEST+0 THEN -61 WHEN @QUEST+1 THEN -372 WHEN @QUEST+2 THEN -161
+    WHEN @QUEST+3 THEN -82 WHEN @QUEST+4 THEN -262 WHEN @QUEST+5 THEN -263 WHEN @QUEST+6 THEN -261 END
+WHERE `ID` BETWEEN @QUEST AND @QUEST+6;
